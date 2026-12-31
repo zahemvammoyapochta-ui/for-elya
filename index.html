@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Маленькая страница о большом чувстве — письмо, причины и один вопрос для Эли.">
+  <title>Эля, это для тебя</title>
+
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var savedTheme = localStorage.getItem('elya-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      setTimeout(function () { document.body.classList.add('is-ready'); }, 6500);
+    });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://zahemvammoyapochta-ui.github.io/for-elya/">
+
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6EFE6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#160F12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Эля, это для тебя">
+  <meta property="og:description" content="Маленькая страница о большом чувстве: письмо, причины и один важный вопрос.">
+  <meta property="og:url" content="https://zahemvammoyapochta-ui.github.io/for-elya/">
+  <meta property="og:image" content="https://zahemvammoyapochta-ui.github.io/for-elya/og.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SVG-иконки -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2l1.9 6.6L20.5 10l-6.6 1.9L12 18.5l-1.9-6.6L3.5 10l6.6-1.4L12 2z"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/>
+    </symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.2 3.8c-3.6-.7-8.4.6-11.4 3.6-2 2-3 4.4-3.3 6.6L3 20l6-2.5c2.2-.3 4.6-1.3 6.6-3.3 3-3 4.3-7.8 3.6-11.4z"/>
+      <path d="M8.5 15.5L15 9"/>
+    </symbol>
+  </svg>
+
+  <!-- Прогресс чтения -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Интро: конверт -->
+  <div class="intro" id="intro" role="dialog" aria-label="Письмо для Эли">
+    <div class="intro-inner">
+      <p class="intro-to">Эле&nbsp;—&nbsp;лично в руки</p>
+
+      <div class="envelope" id="envelope">
+        <div class="env-back" aria-hidden="true"></div>
+        <div class="env-letter" aria-hidden="true">
+          <p>Для самой<br>любимой…</p>
+        </div>
+        <div class="env-front" aria-hidden="true"></div>
+        <div class="env-flap" aria-hidden="true"></div>
+        <button class="seal" id="sealBtn" type="button" aria-label="Открыть письмо">
+          <svg aria-hidden="true"><use href="#i-heart"/></svg>
+        </button>
+      </div>
+
+      <p class="intro-hint" id="introHint">нажми на восковую печать</p>
+      <button class="intro-skip" id="introSkip" type="button">пропустить заставку</button>
+    </div>
+  </div>
+
+  <!-- Праздничный оверлей -->
+  <div class="celebration" id="celebration" hidden>
+    <div class="celebration-rain" id="celebrationRain" aria-hidden="true"></div>
+    <div class="celebration-card" role="dialog" aria-modal="true" aria-labelledby="celTitle" aria-describedby="celText">
+      <svg class="cel-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+      <p class="cel-kicker">ответ принят</p>
+      <h2 class="cel-title" id="celTitle">Ура! Люблю тебя, Эля.</h2>
+      <p class="cel-text" id="celText">Это самый лучший ответ на свете. Спасибо, что ты есть и что ты рядом.</p>
+      <button class="btn btn-primary" id="celClose" type="button">Обнять ещё раз</button>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <a class="brand" href="#top" aria-label="Для Эли — наверх">
+      <span class="brand-seal" aria-hidden="true">Э</span>
+      <span class="brand-name">для&nbsp;Эли</span>
+    </a>
+
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#letter" data-nav="letter">Письмо</a>
+      <a href="#reasons" data-nav="reasons">Причины</a>
+      <a href="#heart" data-nav="heart">Сердце</a>
+      <a href="#question" data-nav="question">Вопрос</a>
+    </nav>
+
+    <div class="header-right">
+      <p class="header-date">01.01.2027</p>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тёмную тему" aria-pressed="false">
+        <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Приветствие">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-overline hero-anim" style="--d:.15s">
+            <svg class="overline-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            маленькая страница о большом чувстве
+          </p>
+
+          <h1 class="hero-title hero-anim" style="--d:.28s">
+            <span class="hero-name">Эля</span><span class="hero-comma">,</span>
+            <span class="hero-note hand">самой любимой<br>девочке на свете</span>
+          </h1>
+
+          <p class="hero-lead hero-anim" style="--d:.42s">
+            Ты — тот самый человек, рядом с которым мир становится теплее,
+            тише и по-настоящему. Я собрал эту страницу, чтобы сказать
+            то, что вслух сказать непросто.
+          </p>
+
+          <div class="hero-actions hero-anim" style="--d:.56s">
+            <a class="btn btn-primary" href="#letter">
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-quill"/></svg>
+              Открыть письмо
+            </a>
+            <a class="btn btn-ghost" href="#heart">Нажми на сердце</a>
+          </div>
+
+          <a class="hero-scroll hero-anim" style="--d:.7s" href="#letter" aria-label="Листать вниз к письму">
+            <span class="hero-scroll-line" aria-hidden="true"></span>
+            <span>листай вниз</span>
+          </a>
+        </div>
+
+        <div class="hero-art hero-anim" style="--d:.4s" data-parallax="art">
+          <svg class="arch" viewBox="0 0 460 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Растительная арка с монограммой Э">
+            <defs>
+              <radialGradient id="sunGrad" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="var(--accent-soft)" stop-opacity="0.95"/>
+                <stop offset="70%" stop-color="var(--accent-soft)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent-soft)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <circle cx="230" cy="252" r="128" fill="url(#sunGrad)"/>
+
+            <path class="arch-line arch-line-outer" d="M78 544 V228 C78 128 146 66 230 66 C314 66 382 128 382 228 V544"/>
+            <path class="arch-line arch-line-inner" d="M100 544 V230 C100 142 158 90 230 90 C302 90 360 142 360 230 V544"/>
+            <path class="arch-ground" d="M36 544 H424"/>
+
+            <text class="arch-monogram" x="232" y="322" text-anchor="middle">Э</text>
+
+            <!-- Левая ветвь -->
+            <g class="branch branch-left">
+              <path class="stem" d="M78 544 C70 472 78 402 104 342 C126 290 150 252 176 216"/>
+              <ellipse class="leaf" cx="86" cy="492" rx="9" ry="20" transform="rotate(-28 86 492)"/>
+              <ellipse class="leaf" cx="82" cy="448" rx="9" ry="20" transform="rotate(30 82 448)"/>
+              <ellipse class="leaf" cx="92" cy="404" rx="9" ry="20" transform="rotate(-34 92 404)"/>
+              <ellipse class="leaf" cx="106" cy="362" rx="9" ry="19" transform="rotate(30 106 362)"/>
+              <ellipse class="leaf" cx="122" cy="324" rx="8.5" ry="18" transform="rotate(-32 122 324)"/>
+              <ellipse class="leaf" cx="141" cy="288" rx="8.5" ry="18" transform="rotate(34 141 288)"/>
+              <ellipse class="leaf" cx="160" cy="254" rx="8" ry="17" transform="rotate(-26 160 254)"/>
+            </g>
+
+            <!-- Правая ветвь -->
+            <g class="branch branch-right">
+              <path class="stem" d="M382 544 C390 472 382 402 356 342 C334 290 310 252 284 216"/>
+              <ellipse class="leaf" cx="374" cy="492" rx="9" ry="20" transform="rotate(28 374 492)"/>
+              <ellipse class="leaf" cx="378" cy="448" rx="9" ry="20" transform="rotate(-30 378 448)"/>
+              <ellipse class="leaf" cx="368" cy="404" rx="9" ry="20" transform="rotate(34 368 404)"/>
+              <ellipse class="leaf" cx="354" cy="362" rx="9" ry="19" transform="rotate(-30 354 362)"/>
+              <ellipse class="leaf" cx="338" cy="324" rx="8.5" ry="18" transform="rotate(32 338 324)"/>
+              <ellipse class="leaf" cx="319" cy="288" rx="8.5" ry="18" transform="rotate(-34 319 288)"/>
+              <ellipse class="leaf" cx="300" cy="254" rx="8" ry="17" transform="rotate(26 300 254)"/>
+            </g>
+
+            <!-- Цветы -->
+            <g class="flower" transform="translate(112 332)">
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(288)"/>
+              <circle r="7.5" class="flower-core"/>
+              <circle r="2.6" class="flower-dot"/>
+            </g>
+
+            <g class="flower flower-small" transform="translate(350 300) scale(.82)">
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(288)"/>
+              <circle r="7.5" class="flower-core"/>
+              <circle r="2.6" class="flower-dot"/>
+            </g>
+
+            <g class="flower flower-small" transform="translate(230 74) scale(.66)">
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-15" rx="9.5" ry="15" transform="rotate(288)"/>
+              <circle r="7.5" class="flower-core"/>
+              <circle r="2.6" class="flower-dot"/>
+            </g>
+
+            <!-- Искры -->
+            <path class="sparkle" d="M332 150 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z"/>
+            <path class="sparkle sparkle-sm" d="M128 178 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+            <path class="sparkle" d="M384 420 l2.6 8 8 2.6 -8 2.6 -2.6 8 -2.6 -8 -8 -2.6 8 -2.6 z"/>
+            <path class="sparkle sparkle-sm" d="M70 252 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+
+            <!-- Маленькие сердца -->
+            <path class="mini-heart" transform="translate(300 430) scale(.9)" d="M0 6 C-8 -2 -14 2 -10 8 C-7 12 0 16 0 16 C0 16 7 12 10 8 C14 2 8 -2 0 6 Z"/>
+            <path class="mini-heart mini-heart-2" transform="translate(150 470) scale(.7)" d="M0 6 C-8 -2 -14 2 -10 8 C-7 12 0 16 0 16 C0 16 7 12 10 8 C14 2 8 -2 0 6 Z"/>
+          </svg>
+
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="badge-svg">
+              <defs>
+                <path id="arcTop" d="M15 62 A45 45 0 0 1 105 62"/>
+              </defs>
+              <text class="badge-text badge-text-top">
+                <textPath href="#arcTop" startOffset="50%" text-anchor="middle">ЛЮБЛЮ ТЕБЯ</textPath>
+              </text>
+              <text class="badge-text badge-text-bottom" x="60" y="95" text-anchor="middle">ДЛЯ ЭЛИ</text>
+            </svg>
+            <span class="badge-heart"><svg><use href="#i-heart"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЕГУЩАЯ СТРОКА -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>люблю тебя</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+          <span>ты — моё самое тёплое «домой»</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+          <span>самая нежная</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+          <span>Эля</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+        </div>
+        <div class="marquee-group">
+          <span>люблю тебя</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+          <span>ты — моё самое тёплое «домой»</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+          <span>самая нежная</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+          <span>Эля</span><i class="mq-star"><svg><use href="#i-spark"/></svg></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПИСЬМО -->
+    <section class="section letter" id="letter" aria-labelledby="letterTitle">
+      <div class="wrap letter-grid">
+        <aside class="letter-aside reveal">
+          <p class="kicker"><span class="kicker-num">01</span> Письмо</p>
+          <h2 class="section-title" id="letterTitle">Несколько слов,<br>которые <em>хранились</em></h2>
+          <div class="letter-seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" class="seal-ring"/>
+              <circle cx="50" cy="50" r="38" class="seal-ring seal-ring-inner"/>
+              <path class="seal-heart-path" d="M50 66 C38 57 30 50 30 41 C30 35 34.5 31 40 31 C44 31 47.5 33.5 50 37 C52.5 33.5 56 31 60 31 C65.5 31 70 35 70 41 C70 50 62 57 50 66 Z"/>
+            </svg>
+          </div>
+        </aside>
+
+        <article class="letter-card reveal">
+          <header class="letter-head">
+            <div class="letter-meta">
+              <p class="letter-to">Кому: <strong>Эле</strong></p>
+              <p class="letter-date">1 января 2027 · утро</p>
+            </div>
+            <span class="letter-postmark" aria-hidden="true">love<br>mail</span>
+          </header>
+
+          <div class="letter-body">
+            <p class="letter-salutation">Дорогая Эля,</p>
+
+            <p class="dropcap">Есть люди, которые появляются в жизни тихо — как тёплый свет в окне поздним вечером. Ты появилась, и всё вокруг стало немного добрее и намного светлее.</p>
+
+            <p class="hand-note note-one">вот бы ты знала, какая ты особенная…</p>
+
+            <p>Мне нравится в тебе всё: твой смех, от которого улыбаешься даже я; твоя нежность, в которой хочется остаться; твои мысли и то, как ты смотришь на мир. Рядом с тобой обычные дни превращаются в маленькие праздники.</p>
+
+            <p>Я не умею громко говорить о чувствах, поэтому появилась эта страница. Здесь всё просто и честно: <strong class="text-accent">ты мне очень дорога.</strong> Спасибо, что ты есть.</p>
+
+            <p class="hand-note note-two">и это правда, без красивых слов</p>
+          </div>
+
+          <footer class="letter-signoff">
+            <p class="signoff-label">С любовью,</p>
+            <p class="signature">твой человек</p>
+            <p class="signoff-ps">P.S. Дочитай до конца — там для тебя припрятан вопрос.</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- ПРИЧИНЫ -->
+    <section class="section reasons" id="reasons" aria-labelledby="reasonsTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">02</span> Причины</p>
+          <h2 class="section-title" id="reasonsTitle">За что я тебя <em>люблю</em></h2>
+          <p class="head-note hand">и это только малая часть…</p>
+        </div>
+
+        <ol class="reason-list">
+          <li class="reason-row reveal">
+            <span class="reason-num">01</span>
+            <h3 class="reason-title">Твой смех</h3>
+            <p class="reason-text">От него внутри становится тепло, а любой пасмурный день — не таким уж серым.</p>
+            <span class="reason-mark" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+          </li>
+          <li class="reason-row reveal">
+            <span class="reason-num">02</span>
+            <h3 class="reason-title">Твоя доброта</h3>
+            <p class="reason-text">Ты умеешь бережно относиться к людям, и рядом с тобой хочется быть лучше.</p>
+            <span class="reason-mark" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+          </li>
+          <li class="reason-row reveal">
+            <span class="reason-num">03</span>
+            <h3 class="reason-title">Твоё присутствие</h3>
+            <p class="reason-text">С тобой спокойно даже в тишине. Молчать вместе — тоже очень уютно.</p>
+            <span class="reason-mark" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+          </li>
+          <li class="reason-row reveal">
+            <span class="reason-num">04</span>
+            <h3 class="reason-title">Твои глаза</h3>
+            <p class="reason-text">В них хочется смотреть дольше приличий. В них — целый отдельный мир.</p>
+            <span class="reason-mark" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+          </li>
+          <li class="reason-row reveal">
+            <span class="reason-num">05</span>
+            <h3 class="reason-title">Твоя нежность</h3>
+            <p class="reason-text">Ты обнимаешь так, что все тревоги и суета остаются за дверью.</p>
+            <span class="reason-mark" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+          </li>
+          <li class="reason-row reveal">
+            <span class="reason-num">06</span>
+            <h3 class="reason-title">Просто ты</h3>
+            <p class="reason-text">Без условий и объяснений. Такая, какая ты есть, — и этого уже достаточно.</p>
+            <span class="reason-mark" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- СЕРДЦЕ / ПОСЛАНИЯ -->
+    <section class="section heart-section" id="heart" aria-labelledby="heartTitle">
+      <div class="wrap">
+        <div class="heart-card reveal">
+          <div class="heart-action">
+            <p class="kicker kicker-center"><span class="kicker-num">03</span> Сердце</p>
+            <h2 class="section-title center" id="heartTitle">Оно говорит<br>о тебе</h2>
+
+            <button class="heart-btn" id="heartBtn" type="button" aria-pressed="false" aria-controls="heartMsg" aria-label="Показать послание">
+              <span class="hb-ring" aria-hidden="true"></span>
+              <span class="hb-ring hb-ring-2" aria-hidden="true"></span>
+              <svg class="hb-icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+
+            <p class="heart-counter" id="heartCounter">восемь посланий · нажимай</p>
+          </div>
+
+          <div class="heart-message">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="message-text" id="heartMsg" aria-live="polite">Нажми на сердце — и здесь появится послание, которое я приготовил для тебя.</p>
+            <div class="message-dots" id="messageDots" role="tablist" aria-label="Послания"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВОПРОС -->
+    <section class="section question" id="question" aria-labelledby="questionTitle">
+      <div class="wrap question-inner reveal">
+        <p class="kicker kicker-center"><span class="kicker-num">04</span> Самое важное</p>
+        <h2 class="question-title" id="questionTitle">Эля, ты меня <em>любишь</em>?</h2>
+        <p class="question-sub">только честно…</p>
+
+        <div class="q-stage" id="qStage">
+          <button class="btn btn-primary q-yes" id="yesBtn" type="button">Да, конечно</button>
+          <button class="btn btn-ghost q-no" id="noBtn" type="button">Нет</button>
+        </div>
+
+        <p class="q-note" id="qNote">кнопка «нет» немного стесняется</p>
+      </div>
+    </section>
+
+    <!-- ФИНАЛ -->
+    <section class="closing" aria-label="Финальное послание">
+      <div class="wrap closing-inner reveal">
+        <p class="closing-kicker hand">и это ещё не конец…</p>
+        <h2 class="closing-title">Эля,<br><em>я люблю тебя.</em></h2>
+        <svg class="closing-flourish" viewBox="0 0 320 24" fill="none" aria-hidden="true">
+          <path d="M4 14 C60 4 110 20 160 12 C210 4 260 18 316 10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M150 12 l5 5 5-5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="closing-text">Пусть каждый твой день будет таким же тёплым, как твоя улыбка. А я постараюсь быть рядом — и в будни, и в праздники.</p>
+        <a class="btn btn-ghost" href="#top">
+          <svg class="btn-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          Вернуться к началу
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand footer-brand" href="#top" aria-label="Наверх">
+        <span class="brand-seal" aria-hidden="true">Э</span>
+        <span class="brand-name">для&nbsp;Эли</span>
+      </a>
+      <p class="footer-copy">Сделано с любовью · 1 января 2027</p>
+      <p class="footer-note">только для тебя</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Прокрутить наверх">
+    <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
