@@ -17,6 +17,7 @@
 
   var heartButton = document.getElementById('heartButton');
   var secretText = document.getElementById('secretText');
+  var secretKicker = document.querySelector('.secret-kicker');
   var momentHint = document.getElementById('momentHint');
   var petalField = document.getElementById('petalField');
   var messageIndex = 0;
@@ -26,12 +27,13 @@
     var message = messages[messageIndex];
     messageIndex = (messageIndex + 1) % messages.length;
 
-    // Swap text with a soft fade
     secretText.classList.remove('is-visible');
+    if (secretKicker) secretKicker.classList.remove('is-visible');
 
     window.setTimeout(function () {
       secretText.textContent = message;
       secretText.classList.add('is-visible');
+      if (secretKicker) secretKicker.classList.add('is-visible');
     }, 160);
 
     heartButton.classList.add('is-active');
@@ -39,10 +41,12 @@
     heartButton.setAttribute('aria-label', 'Показать ещё одно послание');
 
     if (!hasOpened) {
-      momentHint.textContent = 'нажми ещё — там есть другие';
+      momentHint.textContent = 'нажми ещё — там есть другие слова';
       hasOpened = true;
     } else if (messageIndex === 0) {
-      momentHint.textContent = 'и это всё — про тебя';
+      momentHint.textContent = 'и каждое из них — про тебя';
+    } else {
+      momentHint.textContent = 'ещё одно нажатие — ещё одна улыбка';
     }
 
     releasePetals();
@@ -53,7 +57,7 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
 
-    var count = 14;
+    var count = 16;
     for (var i = 0; i < count; i++) {
       createPetal(i, count);
     }
@@ -63,22 +67,23 @@
     var petal = document.createElement('span');
     petal.className = 'petal';
 
-    var size = 10 + Math.random() * 10;
-    var left = 10 + Math.random() * 80;
-    var duration = 2800 + Math.random() * 2200;
-    var delay = (i / count) * 600 + Math.random() * 250;
-    var drift = (Math.random() - 0.5) * 140;
-    var spin = (Math.random() - 0.5) * 260;
-    var hueShift = Math.random() * 20 - 10;
+    var size = 10 + Math.random() * 12;
+    var left = 8 + Math.random() * 84;
+    var duration = 3200 + Math.random() * 2600;
+    var delay = (i / count) * 700 + Math.random() * 260;
+    var drift = (Math.random() - 0.5) * 160;
+    var spin = (Math.random() - 0.5) * 300;
+    var hue = 346 + Math.random() * 16;
+    var light = 68 + Math.random() * 10;
 
     petal.style.left = left + '%';
-    petal.style.width = size + 'px';
-    petal.style.height = (size * 1.3) + 'px';
-    petal.style.animationDuration = duration + 'ms';
-    petal.style.animationDelay = delay + 'ms';
+    petal.style.width = size.toFixed(1) + 'px';
+    petal.style.height = (size * 1.35).toFixed(1) + 'px';
+    petal.style.animationDuration = duration.toFixed(0) + 'ms';
+    petal.style.animationDelay = delay.toFixed(0) + 'ms';
     petal.style.setProperty('--drift', drift.toFixed(0) + 'px');
     petal.style.setProperty('--spin', spin.toFixed(0) + 'deg');
-    petal.style.background = 'hsl(' + (352 + hueShift).toFixed(0) + ', 48%, 68%)';
+    petal.style.background = 'hsl(' + hue.toFixed(0) + ', 52%, ' + light.toFixed(0) + '%)';
 
     petalField.appendChild(petal);
 
@@ -86,52 +91,58 @@
       if (petal.parentNode) {
         petal.parentNode.removeChild(petal);
       }
-    }, duration + delay + 200);
+    }, duration + delay + 300);
   }
 
   if (heartButton) {
     heartButton.addEventListener('click', showMessage);
   }
 
-  // Gentle reveal on scroll
   function setupReveal() {
-    var targets = [
-      '.letter-inner',
-      '.reasons-header',
+    var selectors = [
+      '.section-heading',
+      '.letter-note',
+      '.letter-body',
       '.reason',
-      '.moment-inner',
-      '.closing-inner'
+      '.moment-sub',
+      '.moment-stage',
+      '.closing-big',
+      '.closing-line',
+      '.closing-sign'
     ];
 
     var elements = [];
-    targets.forEach(function (selector) {
+    selectors.forEach(function (selector) {
       var nodes = document.querySelectorAll(selector);
       for (var i = 0; i < nodes.length; i++) {
-        nodes[i].classList.add('reveal');
-        elements.push(nodes[i]);
+        if (elements.indexOf(nodes[i]) === -1) {
+          nodes[i].classList.add('reveal');
+          elements.push(nodes[i]);
+        }
       }
     });
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || !('IntersectionObserver' in window)) {
-      elements.forEach(function (el) { el.classList.add('is-revealed'); });
+      elements.forEach(function (el) { el.classList.add('is-visible'); });
       return;
     }
 
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
+          entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    elements.forEach(function (el, index) {
-      // Small stagger for reason cards
+    elements.forEach(function (el) {
       if (el.classList.contains('reason')) {
-        var stagger = (index % 4) * 80;
-        el.style.transitionDelay = stagger + 'ms';
+        var parent = el.parentNode;
+        var siblings = parent ? parent.querySelectorAll('.reason') : [];
+        var idx = Array.prototype.indexOf.call(siblings, el);
+        if (idx > 0) el.style.transitionDelay = (idx * 90) + 'ms';
       }
       observer.observe(el);
     });
