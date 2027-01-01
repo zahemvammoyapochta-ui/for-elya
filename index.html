@@ -19,6 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D8898E'/%3E%3Cstop offset='100%25' stop-color='%23B85C67'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28s-10-6.2-10-13.2C6 9.9 9.4 7 13 7c1.8 0 3.1.8 4 1.9.9-1.1 2.2-1.9 4-1.9 3.6 0 7 2.9 7 7.8C28 21.8 16 28 16 28z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="overhaul.css?v=11">
   <noscript><style>.intro{display:none!important} body{overflow:auto!important}</style></noscript>
 </head>
 <body>
@@ -87,9 +88,9 @@
 
         <p class="hero-kicker">Есть чувства, которым идёт тишина</p>
 
-        <h1 class="hero-title">
-          <span class="hero-title-top">Это всё</span>
-          <span class="hero-title-line">для Эли</span>
+        <h1 class="hero-title" aria-label="Для тебя, Эля">
+          <span class="hero-title-script">для тебя,</span>
+          <span class="hero-title-name">Эля</span>
         </h1>
 
         <p class="hero-lead">
@@ -137,6 +138,7 @@
 
       <div class="hero-visual" aria-hidden="true">
         <div class="visual-frame">
+          <div class="visual-badge" aria-hidden="true"><span>1 января · 2027</span></div>
           <div class="visual-glow"></div>
           <div class="visual-card">
             <p class="visual-card-top">только для тебя</p>
