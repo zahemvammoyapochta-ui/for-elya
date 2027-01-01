@@ -13,6 +13,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <div class="intro-card">
+      <p class="intro-top">кое-что особенное</p>
+      <div class="intro-seal">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.65-7.5-9.9C4.5 7.43 7.05 5.25 9.75 5.25c1.35 0 2.33.6 3 1.43.67-.83 1.65-1.43 3-1.43 2.7 0 5.25 2.18 5.25 5.35 0 5.25-7.5 9.9-7.5 9.9Z"/></svg>
+      </div>
+      <p class="intro-for">Для</p>
+      <p class="intro-name">Эли</p>
+      <p class="intro-sub">Здесь спрятано немного тепла,<br>которое принадлежит только тебе.</p>
+      <button class="intro-open" id="introOpen" type="button">
+        <span>Открыть</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
   <div class="page-frame" aria-hidden="true">
     <span class="frame-line frame-line-top"></span>
     <span class="frame-line frame-line-bottom"></span>
@@ -20,6 +37,7 @@
   <div class="ambient ambient-a" aria-hidden="true"></div>
   <div class="ambient ambient-b" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="float-hearts" id="floatHearts" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Наверх">
@@ -265,23 +283,36 @@
     <section class="moment section" id="moment" aria-labelledby="moment-title">
       <div class="section-inner moment-inner">
         <p class="eyebrow eyebrow-center"><span class="eyebrow-line" aria-hidden="true"></span><span>03 / маленькое чудо</span><span class="eyebrow-line" aria-hidden="true"></span></p>
-        <h2 class="section-title section-title-center" id="moment-title">Нажми на сердце</h2>
-        <p class="moment-sub">Здесь спрятаны маленькие слова, которые всегда хочется тебе напомнить.</p>
+        <h2 class="section-title section-title-center" id="moment-title">Собери сердце</h2>
+        <p class="moment-sub">Каждое нажатие наполняет его теплом — а вместе с ним открываются слова для тебя.</p>
 
         <div class="moment-stage reveal">
-          <button class="heart-button" id="heartButton" type="button" aria-pressed="false" aria-describedby="heartSecret" aria-label="Открыть послание">
-            <span class="heart-button-ring" aria-hidden="true"></span>
-            <span class="heart-button-ring heart-button-ring-outer" aria-hidden="true"></span>
-            <svg class="heart-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <div class="love-meter" aria-hidden="true">
+            <svg class="love-meter-svg" viewBox="0 0 220 220">
               <defs>
-                <linearGradient id="heartFill" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="currentColor" stop-opacity="1"/>
-                  <stop offset="100%" stop-color="currentColor" stop-opacity="0.72"/>
+                <linearGradient id="meterGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E7A0AA"/>
+                  <stop offset="100%" stop-color="#C86D79"/>
                 </linearGradient>
               </defs>
-              <path fill="url(#heartFill)" d="M32 54s-20-12.4-20-26.4C12 19.8 18.8 14 26 14c3.6 0 6.2 1.6 8 3.8 1.8-2.2 4.4-3.8 8-3.8 7.2 0 14 5.8 14 13.6C56 41.6 32 54 32 54z"/>
+              <circle class="love-meter-track" cx="110" cy="110" r="98" />
+              <circle class="love-meter-fill" id="meterFill" cx="110" cy="110" r="98" />
             </svg>
-          </button>
+            <button class="heart-button" id="heartButton" type="button" aria-pressed="false" aria-describedby="heartSecret" aria-label="Открыть послание">
+              <span class="heart-button-ring" aria-hidden="true"></span>
+              <span class="heart-button-ring heart-button-ring-outer" aria-hidden="true"></span>
+              <svg class="heart-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heartFill" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.72"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#heartFill)" d="M32 54s-20-12.4-20-26.4C12 19.8 18.8 14 26 14c3.6 0 6.2 1.6 8 3.8 1.8-2.2 4.4-3.8 8-3.8 7.2 0 14 5.8 14 13.6C56 41.6 32 54 32 54z"/>
+              </svg>
+              <span class="heart-button-hint" id="heartHint">нажми</span>
+            </button>
+          </div>
 
           <div class="secret" id="heartSecret" aria-live="polite">
             <p class="secret-kicker">для тебя</p>
@@ -289,14 +320,31 @@
           </div>
         </div>
 
-        <p class="moment-hint" id="momentHint">одно нажатие — одна причина улыбнуться</p>
+        <p class="moment-hint" id="momentHint">одно нажатие — одно тёплое слово</p>
       </div>
       <div class="petal-field" id="petalField" aria-hidden="true"></div>
     </section>
 
+    <section class="promise section" aria-label="Пожелания">
+      <div class="section-inner">
+        <div class="promise-card reveal">
+          <div class="promise-main">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>маленькое обещание</span></p>
+            <h2 class="promise-title">Пусть рядом будет<br><span class="title-italic">то, что делает счастливой</span></h2>
+          </div>
+          <div class="promise-list">
+            <p class="promise-item"><span class="promise-dot" aria-hidden="true"></span><span>больше поводов улыбаться</span></p>
+            <p class="promise-item"><span class="promise-dot" aria-hidden="true"></span><span>тёплых людей рядом</span></p>
+            <p class="promise-item"><span class="promise-dot" aria-hidden="true"></span><span>дней, наполненных светом</span></p>
+            <p class="promise-item"><span class="promise-dot" aria-hidden="true"></span><span>и чувство, что тебя ценят</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="closing section" aria-label="Заключение">
       <div class="section-inner closing-inner">
-        <p class="eyebrow eyebrow-center"><span class="eyebrow-line" aria-hidden="true"></span><span>всегда</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+        <p class="eyebrow eyebrow-center"><span class="eyebrow-line" aria-hidden="true"></span><span>и напоследок</span><span class="eyebrow-line" aria-hidden="true"></span></p>
         <p class="closing-big">Эля</p>
         <p class="closing-line">Пусть этот день и каждый следующий<br>будет наполнен теплом, светом и любовью.</p>
         <div class="closing-sign">
@@ -306,6 +354,7 @@
           </span>
           <span class="closing-sign-line" aria-hidden="true"></span>
         </div>
+        <p class="closing-small">эта страничка — маленький знак большого чувства</p>
       </div>
     </section>
   </main>
