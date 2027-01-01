@@ -1,12 +1,11 @@
 /**
  * Small interactions for the "For Elya" page.
- * - Reveal sections on scroll
- * - Heart button reveals rotating messages and drops petals
  */
 (function () {
   'use strict';
 
   var messages = [
+    'Ты — очень особенная.',
     'Ты делаешь этот мир добрее.',
     'С тобой хочется быть настоящим.',
     'Твоя улыбка — мой любимый вид.',
@@ -21,35 +20,38 @@
   var momentHint = document.getElementById('momentHint');
   var petalField = document.getElementById('petalField');
   var messageIndex = 0;
-  var hasOpened = false;
 
-  function showMessage() {
+  function showMessage(animate) {
     var message = messages[messageIndex];
     messageIndex = (messageIndex + 1) % messages.length;
 
-    secretText.classList.remove('is-visible');
-    if (secretKicker) secretKicker.classList.remove('is-visible');
-
-    window.setTimeout(function () {
+    if (animate) {
+      secretText.classList.remove('is-visible');
+      if (secretKicker) secretKicker.classList.remove('is-visible');
+      window.setTimeout(function () {
+        secretText.textContent = message;
+        secretText.classList.add('is-visible');
+        if (secretKicker) secretKicker.classList.add('is-visible');
+      }, 160);
+    } else {
       secretText.textContent = message;
       secretText.classList.add('is-visible');
       if (secretKicker) secretKicker.classList.add('is-visible');
-    }, 160);
+    }
 
     heartButton.classList.add('is-active');
     heartButton.setAttribute('aria-pressed', 'true');
     heartButton.setAttribute('aria-label', 'Показать ещё одно послание');
 
-    if (!hasOpened) {
+    if (messageIndex === 1) {
       momentHint.textContent = 'нажми ещё — там есть другие слова';
-      hasOpened = true;
     } else if (messageIndex === 0) {
       momentHint.textContent = 'и каждое из них — про тебя';
     } else {
       momentHint.textContent = 'ещё одно нажатие — ещё одна улыбка';
     }
 
-    releasePetals();
+    if (animate) releasePetals();
   }
 
   function releasePetals() {
@@ -88,23 +90,29 @@
     petalField.appendChild(petal);
 
     window.setTimeout(function () {
-      if (petal.parentNode) {
-        petal.parentNode.removeChild(petal);
-      }
+      if (petal.parentNode) petal.parentNode.removeChild(petal);
     }, duration + delay + 300);
   }
 
   if (heartButton) {
-    heartButton.addEventListener('click', showMessage);
+    heartButton.addEventListener('click', function () { showMessage(true); });
+    // show first message as initial state
+    showMessage(false);
+    // reset hint to initial invitation while keeping message visible
+    momentHint.textContent = 'одно нажатие — одна причина улыбнуться';
+    heartButton.classList.remove('is-active');
+    heartButton.setAttribute('aria-pressed', 'false');
+    heartButton.setAttribute('aria-label', 'Открыть послание');
   }
 
   function setupReveal() {
     var selectors = [
+      '.hero-inner',
+      '.hero-visual',
       '.section-heading',
-      '.letter-note',
-      '.letter-body',
+      '.letter-aside',
+      '.letter-paper',
       '.reason',
-      '.moment-sub',
       '.moment-stage',
       '.closing-big',
       '.closing-line',
